@@ -50,7 +50,38 @@
             </button>
         </div>
     </div>
+<!-- Share Modal -->
+<div class="modal-overlay" id="shareModal">
+    <div class="modal">
+        <h3><i class="fas fa-share-alt" style="color:#1e4f8a;margin-right:0.5rem"></i> Share File</h3>
+        <p id="shareModalFileName" style="font-weight:500;color:#112b44;font-size:0.9rem;margin-bottom:1rem"></p>
 
+        <!-- Share via link -->
+        <div class="modal-section">
+            <label><i class="fas fa-link" style="margin-right:0.3rem"></i> Share via link (expires in 7 days)</label>
+            <button class="btn-secondary" style="width:100%" onclick="generateShareLink()">
+                <i class="fas fa-copy"></i> Generate & Copy Link
+            </button>
+        </div>
+
+        <div class="modal-divider">or share directly</div>
+
+        <!-- Share to user -->
+        <div class="modal-section">
+            <label><i class="fas fa-user" style="margin-right:0.3rem"></i> Share with a user</label>
+            <input type="text" id="shareUsername" placeholder="Enter their username">
+            <button class="btn-primary" style="width:100%;margin-top:0.5rem" onclick="shareToUser()">
+                <i class="fas fa-paper-plane"></i> Send to User
+            </button>
+        </div>
+
+        <div id="shareFeedback" class="modal-feedback"></div>
+
+        <div style="margin-top:1rem">
+            <button class="btn-cancel" style="width:100%" onclick="closeShareModal()">Close</button>
+        </div>
+    </div>
+</div>
     <script src="{{ url_for('static', filename='main.js') }}"></script>
 </body>
 </html>

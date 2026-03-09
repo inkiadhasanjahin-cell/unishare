@@ -267,3 +267,61 @@ body {
 .demo-note i {
     color: #3f70a1;
 }
+.modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,20,50,0.35);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.8rem;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 20px 40px rgba(0,20,50,0.2);
+}
+.modal h3 { font-size: 1.05rem; font-weight: 600; color: #0b2b4a; margin-bottom: 0.3rem; }
+.modal-section { margin-bottom: 1rem; }
+.modal-section label { display: block; font-size: 0.8rem; font-weight: 500; color: #3a5070; margin-bottom: 0.4rem; }
+.modal-section input[type="text"] {
+    width: 100%; padding: 0.65rem 1rem;
+    border: 1.5px solid #d4e2fc; border-radius: 0.8rem;
+    font-size: 0.9rem; color: #112b44; outline: none;
+}
+.modal-section input:focus { border-color: #1e4f8a; }
+.modal-divider {
+    text-align: center; font-size: 0.78rem; color: #8ba3c2;
+    margin: 0.8rem 0; position: relative;
+}
+.modal-divider::before, .modal-divider::after {
+    content: ''; position: absolute; top: 50%;
+    width: 40%; height: 1px; background: #e2edff;
+}
+.modal-divider::before { left: 0; }
+.modal-divider::after { right: 0; }
+.btn-primary {
+    padding: 0.65rem; background: #1e4f8a; color: white;
+    border: none; border-radius: 60px; font-size: 0.9rem;
+    font-weight: 600; cursor: pointer; transition: background 0.2s;
+}
+.btn-primary:hover { background: #163d6e; }
+.btn-secondary {
+    padding: 0.65rem; background: none;
+    border: 1.5px solid #d4e2fc; color: #3a5070;
+    border-radius: 60px; font-size: 0.9rem;
+    font-weight: 500; cursor: pointer;
+}
+.btn-secondary:hover { background: #f0f7ff; border-color: #1e4f8a; color: #1e4f8a; }
+.btn-cancel {
+    padding: 0.65rem; background: none;
+    border: 1.5px solid #e2edff; color: #7793b5;
+    border-radius: 60px; font-size: 0.85rem; cursor: pointer;
+}
+.modal-feedback { font-size: 0.82rem; padding: 0.5rem 0.8rem; border-radius: 0.6rem; margin-top: 0.6rem; display: none; }
+.modal-feedback.success { background: #f0fff4; color: #1a7a3c; display: block; }
+.modal-feedback.error { background: #fff0f0; color: #c0392b; display: block; }

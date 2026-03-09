@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrated Share · Sign In</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+
+        body {
+            background: #f3f6fc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -8px rgba(0,34,68,0.15), 0 8px 12px -4px rgba(0,20,40,0.05);
+            padding: 2.5rem 2rem;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .app-header i {
+            font-size: 1.8rem;
+            color: #1e4f8a;
+            background: #e3f0ff;
+            padding: 0.6rem;
+            border-radius: 1.2rem;
+        }
+
+        .app-header h1 {
+            font-weight: 600;
+            font-size: 1.6rem;
+            letter-spacing: -0.02em;
+            color: #0b2b4a;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: #f3f6fc;
+            border-radius: 60px;
+            padding: 4px;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.6rem;
+            border: none;
+            background: transparent;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #5c6f87;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #1e4f8a;
+            box-shadow: 0 2px 8px rgba(0,30,60,0.1);
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #3a5070;
+            margin-bottom: 0.4rem;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8ba3c2;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.6rem;
+            border: 1.5px solid #d4e2fc;
+            border-radius: 0.9rem;
+            font-size: 0.95rem;
+            color: #112b44;
+            background: #f8fbff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            border-color: #1e4f8a;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(30,79,138,0.08);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.85rem;
+            background: #1e4f8a;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: background 0.2s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn:hover { background: #163d6e; }
+        .submit-btn:active { transform: scale(0.98); }
+        .submit-btn:disabled { background: #8ba3c2; cursor: not-allowed; }
+
+        /* Error / Success */
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 0.8rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert.error { background: #fff0f0; color: #c0392b; border: 1px solid #ffd5d5; display: flex; }
+        .alert.success { background: #f0fff4; color: #1a7a3c; border: 1px solid #c3f0d5; display: flex; }
+
+        .form-panel { display: none; }
+        .form-panel.active { display: block; }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.78rem;
+            color: #7793b5;
+            border-top: 1px solid #dbe7f5;
+            padding-top: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="app-header">
+        <i class="fas fa-share-nodes"></i>
+        <h1>Integrated Share</h1>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <div id="alertBox" class="alert"></div>
+
+    <!-- Login Form -->
+    <div id="loginPanel" class="form-panel active">
+        <div class="form-group">
+            <label>Username</label>
+            <div class="input-wrap">
+                <i class="fas fa-user"></i>
+                <input type="text" id="loginUsername" placeholder="Enter your username" autocomplete="username">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
+            </div>
+        </div>
+        <button class="submit-btn" id="loginBtn" onclick="doLogin()">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerPanel" class="form-panel">
+        <div class="form-group">
+            <label>Username</label>
+            <div class="input-wrap">
+                <i class="fas fa-user"></i>
+                <input type="text" id="regUsername" placeholder="Choose a username">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <div class="input-wrap">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="regEmail" placeholder="your@university.edu">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="regPassword" placeholder="Create a password">
+            </div>
+        </div>
+        <button class="submit-btn" id="registerBtn" onclick="doRegister()">
+            <i class="fas fa-user-plus"></i> Create Account
+        </button>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-server"></i> Integrated Share · University File Sharing
+    </div>
+</div>
+
+<script>
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', (i === 0) === (tab === 'login')));
+        document.getElementById('loginPanel').classList.toggle('active', tab === 'login');
+        document.getElementById('registerPanel').classList.toggle('active', tab === 'register');
+        hideAlert();
+    }
+
+    function showAlert(msg, type) {
+        const box = document.getElementById('alertBox');
+        box.className = `alert ${type}`;
+        box.innerHTML = `<i class="fas fa-${type === 'error' ? 'circle-exclamation' : 'circle-check'}"></i> ${msg}`;
+    }
+
+    function hideAlert() {
+        document.getElementById('alertBox').className = 'alert';
+    }
+
+    async function doLogin() {
+        const btn = document.getElementById('loginBtn');
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        if (!username || !password) return showAlert('Please fill in all fields.', 'error');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+        try {
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showAlert('Welcome back, ' + data.user.username + '!', 'success');
+                setTimeout(() => { window.location.href = data.user.is_admin ? '/admin' : '/'; }, 800);
+            } else {
+                showAlert(data.error || 'Login failed', 'error');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+            }
+        } catch {
+            showAlert('Connection error. Try again.', 'error');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+        }
+    }
+
+    async function doRegister() {
+        const btn = document.getElementById('registerBtn');
+        const username = document.getElementById('regUsername').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPassword').value;
+        if (!username || !email || !password) return showAlert('Please fill in all fields.', 'error');
+        if (password.length < 6) return showAlert('Password must be at least 6 characters.', 'error');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+        try {
+            const res = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, email, password })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showAlert('Account created! You can now sign in.', 'success');
+                switchTab('login');
+                document.getElementById('loginUsername').value = username;
+            } else {
+                showAlert(data.error || 'Registration failed', 'error');
+            }
+        } catch {
+            showAlert('Connection error. Try again.', 'error');
+        }
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+    }
+
+    // Allow Enter key
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+            if (document.getElementById('loginPanel').classList.contains('active')) doLogin();
+            else doRegister();
+        }
+    });
+</script>
+</body>
+</html>

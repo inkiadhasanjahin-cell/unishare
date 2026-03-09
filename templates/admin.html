@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrated Share · Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+
+        body { background: #f3f6fc; min-height: 100vh; padding: 1.5rem; }
+
+        .page-wrap { max-width: 1100px; margin: 0 auto; }
+
+        /* Header */
+        .top-bar {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,30,60,0.07);
+        }
+
+        .top-bar-left { display: flex; align-items: center; gap: 0.7rem; }
+
+        .top-bar-left i {
+            font-size: 1.5rem;
+            color: #1e4f8a;
+            background: #e3f0ff;
+            padding: 0.5rem;
+            border-radius: 1rem;
+        }
+
+        .top-bar-left h1 { font-size: 1.3rem; font-weight: 600; color: #0b2b4a; }
+        .top-bar-left span {
+            background: #ffecd4;
+            color: #b85c00;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .top-bar-right { display: flex; align-items: center; gap: 0.8rem; }
+
+        .btn-outline {
+            background: none;
+            border: 1.5px solid #d4e2fc;
+            color: #3a5070;
+            padding: 0.45rem 1rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover { background: #f0f7ff; border-color: #1e4f8a; color: #1e4f8a; }
+
+        .btn-danger {
+            background: none;
+            border: 1.5px solid #ffd5d5;
+            color: #c0392b;
+            padding: 0.45rem 1rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s;
+        }
+
+        .btn-danger:hover { background: #fff0f0; }
+
+        /* Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.3rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,30,60,0.06);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .stat-icon.blue { background: #e3f0ff; color: #1e4f8a; }
+        .stat-icon.green { background: #e6fff0; color: #1a7a3c; }
+        .stat-icon.orange { background: #fff3e0; color: #b85c00; }
+
+        .stat-info h3 { font-size: 1.8rem; font-weight: 600; color: #0b2b4a; line-height: 1; }
+        .stat-info p { font-size: 0.82rem; color: #5c6f87; margin-top: 0.2rem; }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1.1rem;
+            border: 1.5px solid #d4e2fc;
+            background: white;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #5c6f87;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active { background: #1e4f8a; border-color: #1e4f8a; color: white; }
+        .tab-btn:not(.active):hover { background: #f0f7ff; border-color: #1e4f8a; color: #1e4f8a; }
+
+        /* Panel */
+        .panel {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,30,60,0.06);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+        }
+
+        .panel-header h2 { font-size: 1rem; font-weight: 600; color: #1b3a5e; }
+
+        /* Table */
+        table { width: 100%; border-collapse: collapse; }
+
+        th {
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #7793b5;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.5rem 0.8rem;
+            border-bottom: 1.5px solid #e2edff;
+        }
+
+        td {
+            padding: 0.75rem 0.8rem;
+            font-size: 0.88rem;
+            color: #2a3f57;
+            border-bottom: 1px solid #f0f7ff;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f8fbff; }
+
+        .badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-admin { background: #fff3e0; color: #b85c00; }
+        .badge-user { background: #e7efff; color: #1e4f8a; }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            color: #3b5e83;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn:hover { background: #e0edfe; }
+        .icon-btn.del:hover { background: #fff0f0; color: #c0392b; }
+
+        /* Storage bar */
+        .storage-bar-wrap { display: flex; align-items: center; gap: 0.6rem; }
+        .storage-bar {
+            flex: 1;
+            height: 6px;
+            background: #e2edff;
+            border-radius: 3px;
+            overflow: hidden;
+            min-width: 60px;
+        }
+        .storage-fill { height: 100%; background: #1e4f8a; border-radius: 3px; transition: width 0.3s; }
+        .storage-fill.warn { background: #e67e22; }
+        .storage-fill.danger { background: #c0392b; }
+        .storage-text { font-size: 0.75rem; color: #7793b5; white-space: nowrap; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,20,50,0.4);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .modal {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 20px 40px rgba(0,20,50,0.2);
+        }
+
+        .modal h3 { font-size: 1.1rem; font-weight: 600; color: #0b2b4a; margin-bottom: 1rem; }
+
+        .modal label { font-size: 0.82rem; font-weight: 500; color: #3a5070; display: block; margin-bottom: 0.4rem; }
+
+        .modal input[type="number"] {
+            width: 100%;
+            padding: 0.65rem 1rem;
+            border: 1.5px solid #d4e2fc;
+            border-radius: 0.8rem;
+            font-size: 0.95rem;
+            color: #112b44;
+            outline: none;
+            margin-bottom: 1rem;
+        }
+
+        .modal input:focus { border-color: #1e4f8a; }
+
+        .modal-btns { display: flex; gap: 0.6rem; }
+
+        .btn-primary {
+            flex: 1;
+            padding: 0.65rem;
+            background: #1e4f8a;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover { background: #163d6e; }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 0.65rem;
+            background: none;
+            border: 1.5px solid #d4e2fc;
+            color: #5c6f87;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .empty-row td { text-align: center; color: #7793b5; padding: 2rem; font-size: 0.88rem; }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        @media (max-width: 640px) {
+            .stats-row { grid-template-columns: 1fr; }
+            .top-bar { flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <i class="fas fa-share-nodes"></i>
+            <h1>Integrated Share</h1>
+            <span>Admin</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="/" class="btn-outline"><i class="fas fa-arrow-left"></i> Back to Files</a>
+            <button class="btn-danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+                <h3 id="statUsers">—</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon green"><i class="fas fa-file"></i></div>
+            <div class="stat-info">
+                <h3 id="statFiles">—</h3>
+                <p>Total Files</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon orange"><i class="fas fa-share-alt"></i></div>
+            <div class="stat-info">
+                <h3 id="statShares">—</h3>
+                <p>Total Shares</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('users')"><i class="fas fa-users"></i> Users</button>
+        <button class="tab-btn" onclick="switchTab('files')"><i class="fas fa-file"></i> Files</button>
+        <button class="tab-btn" onclick="switchTab('logs')"><i class="fas fa-list"></i> Activity Logs</button>
+    </div>
+
+    <!-- Users Panel -->
+    <div id="usersPanel" class="panel tab-panel active">
+        <div class="panel-header">
+            <h2><i class="fas fa-users" style="color:#1e4f8a;margin-right:0.4rem"></i> All Users</h2>
+            <button class="btn-outline" onclick="loadUsers()"><i class="fas fa-rotate-right"></i> Refresh</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Storage</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="usersBody">
+                <tr class="empty-row"><td colspan="6"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Files Panel -->
+    <div id="filesPanel" class="panel tab-panel">
+        <div class="panel-header">
+            <h2><i class="fas fa-file" style="color:#1e4f8a;margin-right:0.4rem"></i> All Files</h2>
+            <button class="btn-outline" onclick="loadAllFiles()"><i class="fas fa-rotate-right"></i> Refresh</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Owner</th>
+                    <th>Size</th>
+                    <th>Uploaded</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="filesBody">
+                <tr class="empty-row"><td colspan="5"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Logs Panel -->
+    <div id="logsPanel" class="panel tab-panel">
+        <div class="panel-header">
+            <h2><i class="fas fa-list" style="color:#1e4f8a;margin-right:0.4rem"></i> Activity Logs</h2>
+            <button class="btn-outline" onclick="loadLogs()"><i class="fas fa-rotate-right"></i> Refresh</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Action</th>
+                    <th>File</th>
+                    <th>IP Address</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody id="logsBody">
+                <tr class="empty-row"><td colspan="5"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- Storage Limit Modal -->
+<div class="modal-overlay" id="storageModal">
+    <div class="modal">
+        <h3><i class="fas fa-hard-drive" style="color:#1e4f8a;margin-right:0.5rem"></i> Set Storage Limit</h3>
+        <p style="font-size:0.85rem;color:#5c6f87;margin-bottom:1rem">User: <strong id="modalUsername"></strong></p>
+        <label>Storage Limit (MB)</label>
+        <input type="number" id="storageLimitInput" min="100" max="102400" placeholder="e.g. 1024 for 1GB">
+        <div class="modal-btns">
+            <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+            <button class="btn-primary" onclick="applyStorageLimit()">Save</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API = window.location.origin;
+    let currentStorageUserId = null;
+
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+        document.getElementById(tab + 'Panel').classList.add('active');
+        if (tab === 'users') loadUsers();
+        if (tab === 'files') loadAllFiles();
+        if (tab === 'logs') loadLogs();
+    }
+
+    function formatSize(bytes) {
+        if (!bytes) return '0 B';
+        const k = 1024, s = ['B','KB','MB','GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return (bytes / Math.pow(k, i)).toFixed(1) + ' ' + s[i];
+    }
+
+    function storageBar(used, limit) {
+        const pct = Math.min(100, Math.round((used / limit) * 100));
+        const cls = pct > 90 ? 'danger' : pct > 70 ? 'warn' : '';
+        return `<div class="storage-bar-wrap">
+            <div class="storage-bar"><div class="storage-fill ${cls}" style="width:${pct}%"></div></div>
+            <span class="storage-text">${formatSize(used)} / ${formatSize(limit)}</span>
+        </div>`;
+    }
+
+    async function loadStats() {
+        try {
+            const r = await fetch(`${API}/api/admin/stats`);
+            const d = await r.json();
+            document.getElementById('statUsers').textContent = d.total_users;
+            document.getElementById('statFiles').textContent = d.total_files;
+            document.getElementById('statShares').textContent = d.total_shares;
+        } catch {}
+    }
+
+    async function loadUsers() {
+        const tbody = document.getElementById('usersBody');
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="6"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>';
+        try {
+            const r = await fetch(`${API}/api/admin/users`);
+            const users = await r.json();
+            if (!users.length) {
+                tbody.innerHTML = '<tr class="empty-row"><td colspan="6">No users found</td></tr>';
+                return;
+            }
+            tbody.innerHTML = users.map(u => `
+                <tr>
+                    <td><strong>${u.username}</strong></td>
+                    <td>${u.email}</td>
+                    <td><span class="badge ${u.is_admin ? 'badge-admin' : 'badge-user'}">${u.is_admin ? 'Admin' : 'User'}</span></td>
+                    <td>${storageBar(u.storage_used, u.storage_limit)}</td>
+                    <td>${u.created_at.split('T')[0]}</td>
+                    <td>
+                        <button class="icon-btn" title="Set storage limit" onclick="openStorageModal('${u.id}','${u.username}',${u.storage_limit})">
+                            <i class="fas fa-hard-drive"></i>
+                        </button>
+                        ${!u.is_admin ? `<button class="icon-btn del" title="Delete user" onclick="deleteUser('${u.id}','${u.username}')">
+                            <i class="fas fa-trash"></i>
+                        </button>` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        } catch {
+            tbody.innerHTML = '<tr class="empty-row"><td colspan="6">Failed to load users</td></tr>';
+        }
+    }
+
+    async function loadAllFiles() {
+        const tbody = document.getElementById('filesBody');
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="5"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>';
+        try {
+            const r = await fetch(`${API}/api/admin/files`);
+            const files = await r.json();
+            if (!files.length) {
+                tbody.innerHTML = '<tr class="empty-row"><td colspan="5">No files found</td></tr>';
+                return;
+            }
+            tbody.innerHTML = files.map(f => `
+                <tr>
+                    <td><i class="fas fa-file" style="color:#8ba3c2;margin-right:0.4rem"></i>${f.original_name}</td>
+                    <td>${f.owner || '—'}</td>
+                    <td>${f.size_formatted}</td>
+                    <td>${f.date}</td>
+                    <td>
+                        <button class="icon-btn del" title="Delete file" onclick="adminDeleteFile('${f.id}','${f.original_name}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        } catch {
+            tbody.innerHTML = '<tr class="empty-row"><td colspan="5">Failed to load files</td></tr>';
+        }
+    }
+
+    async function loadLogs() {
+        const tbody = document.getElementById('logsBody');
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="5"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>';
+        const actionIcons = { upload:'fa-upload', download:'fa-download', delete:'fa-trash', login:'fa-sign-in-alt', share_link:'fa-link', share_user:'fa-user-share', clear_all:'fa-broom' };
+        try {
+            const r = await fetch(`${API}/api/admin/logs`);
+            const logs = await r.json();
+            if (!logs.length) {
+                tbody.innerHTML = '<tr class="empty-row"><td colspan="5">No activity yet</td></tr>';
+                return;
+            }
+            tbody.innerHTML = logs.map(l => `
+                <tr>
+                    <td><strong>${l.username}</strong></td>
+                    <td><i class="fas ${actionIcons[l.action] || 'fa-circle'}" style="color:#1e4f8a;margin-right:0.4rem;font-size:0.8rem"></i>${l.action}</td>
+                    <td>${l.file_name || '—'}</td>
+                    <td><code style="font-size:0.8rem;color:#5c6f87">${l.ip_address || '—'}</code></td>
+                    <td style="color:#7793b5;font-size:0.82rem">${l.timestamp}</td>
+                </tr>
+            `).join('');
+        } catch {
+            tbody.innerHTML = '<tr class="empty-row"><td colspan="5">Failed to load logs</td></tr>';
+        }
+    }
+
+    async function deleteUser(id, username) {
+        if (!confirm(`Delete user "${username}" and all their files? This cannot be undone.`)) return;
+        try {
+            const r = await fetch(`${API}/api/admin/users/${id}`, { method: 'DELETE' });
+            const d = await r.json();
+            if (d.success) { loadUsers(); loadStats(); }
+            else alert(d.error || 'Failed to delete user');
+        } catch { alert('Connection error'); }
+    }
+
+    async function adminDeleteFile(id, name) {
+        if (!confirm(`Delete file "${name}"?`)) return;
+        try {
+            const r = await fetch(`${API}/api/admin/files/${id}`, { method: 'DELETE' });
+            const d = await r.json();
+            if (d.success) { loadAllFiles(); loadStats(); }
+            else alert(d.error || 'Failed to delete file');
+        } catch { alert('Connection error'); }
+    }
+
+    function openStorageModal(userId, username, currentLimit) {
+        currentStorageUserId = userId;
+        document.getElementById('modalUsername').textContent = username;
+        document.getElementById('storageLimitInput').value = Math.round(currentLimit / (1024 * 1024));
+        document.getElementById('storageModal').classList.add('open');
+    }
+
+    function closeModal() {
+        document.getElementById('storageModal').classList.remove('open');
+        currentStorageUserId = null;
+    }
+
+    async function applyStorageLimit() {
+        const mb = parseInt(document.getElementById('storageLimitInput').value);
+        if (!mb || mb < 1) return alert('Enter a valid size in MB');
+        try {
+            const r = await fetch(`${API}/api/admin/users/${currentStorageUserId}/storage`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ storage_limit: mb * 1024 * 1024 })
+            });
+            const d = await r.json();
+            if (d.success) { closeModal(); loadUsers(); }
+            else alert(d.error || 'Failed to update limit');
+        } catch { alert('Connection error'); }
+    }
+
+    async function doLogout() {
+        await fetch(`${API}/api/auth/logout`, { method: 'POST' });
+        window.location.href = '/login';
+    }
+
+    // Close modal on overlay click
+    document.getElementById('storageModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    // Init
+    loadStats();
+    loadUsers();
+</script>
+</body>
+</html>
